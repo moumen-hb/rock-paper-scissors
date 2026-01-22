@@ -1,6 +1,11 @@
 const choices = ["rock", "paper", "scissors"];
 const results = ["win", "lose", "draw"];
 
+let roundsPlayed = 0;
+let roundsWon = 0;
+let roundsLost = 0;
+let roundsDrawn = 0;
+
 // Return a random integer between 0 and (max - 1)
 function getRandomInt(max) {
   return Math.floor(Math.random() * max);
@@ -14,7 +19,9 @@ function getComputerChoice() {
 // Get the player's choices
 function getPlayerChoice() {
   const message = "Enter 1 for [rock], 2 for [paper], 3 for [scissors], or q to quit";
-  let choice = prompt(message);
+  let scoreMessage = `Played: ${roundsPlayed}, Win: ${roundsWon}, Lose: ${roundsLost}, Draw: ${roundsDrawn}`;
+
+  let choice = prompt(message + scoreMessage);
 
   switch (choice) {
     case '1':
@@ -70,4 +77,19 @@ function getRoundResult(playerChoice, computerChoice) {
       return results[0];
       break;
   }
+}
+
+function trackScore(result) {
+  switch (result) {
+    case results[0]:
+      roundsWon++;
+      break;
+    case results[1]:
+      roundsLost++;
+      break;
+    case results[2]:
+      roundsDrawn++;
+      break;
+  }
+  roundsPlayed++;
 }
