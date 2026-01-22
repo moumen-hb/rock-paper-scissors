@@ -19,9 +19,8 @@ function getComputerChoice() {
 // Get the player's choices
 function getPlayerChoice() {
   const message = "Enter 1 for [rock], 2 for [paper], 3 for [scissors], or q to quit";
-  let scoreMessage = `Played: ${roundsPlayed}, Win: ${roundsWon}, Lose: ${roundsLost}, Draw: ${roundsDrawn}`;
 
-  let choice = prompt(message + scoreMessage);
+  let choice = prompt(message);
 
   switch (choice) {
     case '1':
@@ -92,4 +91,25 @@ function trackScore(result) {
       break;
   }
   roundsPlayed++;
+}
+
+// Game loop
+while (true) {
+  let playerChoice = getPlayerChoice();
+  let computerChoice = getComputerChoice();
+
+  if (playerChoice == "quit") break; // Break the game loop
+  if (playerChoice == null) continue; // Restart the game loop if the player inserts an invalid input
+
+  let result = getRoundResult(playerChoice, computerChoice);
+  trackScore(result);
+
+  let message = "";
+  if (result == "win") message = "You Win :)";
+  else if (result == "lose") message = "You Lose :(";
+  else message = "It's a Draw :|";
+
+  let scoreMessage = `Played: ${roundsPlayed} | Win: ${roundsWon} | Lose: ${roundsLost} | Draw: ${roundsDrawn}`;
+
+  alert(`You: ${playerChoice} | Computer: ${computerChoice}\n` + message + "\n" + scoreMessage);
 }
